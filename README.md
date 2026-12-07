@@ -1,2 +1,30 @@
 # vspo-clipper-dataset
-A dataset of VSPO! clippers, including their 許諾番号(license numbers), channel names, and channel URLs.
+
+[日本語](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md)
+
+VSPO!（ぶいすぽっ！）のYouTube切り抜きチャンネルをまとめたデータセットです。切り抜きの許諾番号、チャンネル名、チャンネルURLを収録しています。
+
+## データセットファイル
+
+| ファイル | 説明 |
+|---|---|
+| `vspo-clipper.tsv` | ぶいすぽっ！切り抜きチャンネルのメインデータセット。 |
+| `Shorts.tsv` | YouTube Shortsのみを投稿する切り抜きチャンネル。 |
+| `blacklist.tsv` | 公式チャンネル、許諾番号のないチャンネル、その他収録対象外のチャンネル。 |
+| `new_channels.tsv` | 新たに発見された、確認・分類前の切り抜きチャンネル。 |
+
+## データ形式
+
+すべてのデータセットファイルはUTF-8エンコーディングのタブ区切り形式（TSV）です。
+
+メインデータセットには以下の項目が含まれています。
+
+- **ぶいすぽっ！許諾番号** — ぶいすぽっ！の切り抜き許諾番号。
+- **Channel** — YouTubeチャンネル名。
+- **URL** — YouTubeチャンネルのURL。
+
+`blacklist.tsv` には、除外理由を示す `Reason` 項目が追加されています。
+
+## 免責事項
+
+本データセットは非公式であり、独立して管理されています。ぶいすぽっ！およびその運営とは一切関係ありません。チャンネル情報や許諾状況は変更される場合があります。
