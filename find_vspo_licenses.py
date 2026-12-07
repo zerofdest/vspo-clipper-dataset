@@ -37,7 +37,7 @@ LEGACY_HEADER = ['Channel', 'URL', '', LICENSE_COLUMN]
 LEGACY_THREE_HEADER = ['Channel', 'URL', LICENSE_COLUMN]
 LEGACY_TWO_HEADER = ['Channel', 'URL']
 HASHTAGS = ('#ぶいすぽ', '#vspo')
-OUTPUT_HEADER = INPUT_HEADER.copy()
+OUTPUT_HEADER = INPUT_HEADER + ['last update']
 CHANNEL_ID = re.compile(r'UC[A-Za-z0-9_-]{22}\Z')
 LICENSE_PATTERN = re.compile(r'ぶいすぽっ[!！]\s*許諾番号\s*[:：]\s*([0-9]{6}[A-Za-z](?![A-Za-z0-9])|[0-9]{5}(?!\d))')
 FALLBACK_PATTERN = re.compile(r'(?<!\d)[0-9]{5}(?!\d)')
@@ -249,7 +249,7 @@ def main():
                         if needs_newline:
                             f.write('\n')
                             needs_newline = False
-                        writer.writerow([license_no, name, channel_url])
+                        writer.writerow([license_no, name, channel_url, ''])
                         f.flush()
                         os.fsync(f.fileno())
                         found.add(cid)
