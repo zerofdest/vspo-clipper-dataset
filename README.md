@@ -1,6 +1,6 @@
 # vspo-clipper-dataset
 
-[日本語](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md)
+[**日本語**](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md)
 
 VSPO!（ぶいすぽっ！）のYouTube切り抜きチャンネルをまとめたデータセットです。切り抜きの許諾番号、チャンネル名、チャンネルURLを収録しています。
 

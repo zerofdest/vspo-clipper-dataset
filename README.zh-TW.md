@@ -1,6 +1,6 @@
 # vspo-clipper-dataset
 
-[日本語](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md)
+[日本語](README.md) | [English](README.en.md) | [**繁體中文**](README.zh-TW.md)
 
 VSPO!（ぶいすぽっ！）YouTube 切片頻道的資料集，收錄切片許可編號（許諾番号）、頻道名稱及頻道 URL。
 

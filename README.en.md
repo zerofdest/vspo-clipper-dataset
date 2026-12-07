@@ -1,6 +1,6 @@
 # vspo-clipper-dataset
 
-[日本語](README.md) | [English](README.en.md) | [繁體中文](README.zh-TW.md)
+[日本語](README.md) | [**English**](README.en.md) | [繁體中文](README.zh-TW.md)
 
 A dataset of VSPO! (ぶいすぽっ！) YouTube clippers, including their license numbers (許諾番号), channel names, and channel URLs.
 
