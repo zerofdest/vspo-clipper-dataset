@@ -1,6 +1,7 @@
 # yt-dlp executable path (absolute or relative to this script).
 YTDLP_PATH = r"H:\yt-dlp\yt-dlp.exe"
 
+import argparse
 import csv
 import os
 import re
@@ -67,9 +68,22 @@ def month_index(value):
     return year * 12 + month - 1
 
 
-def needs_update(value, current_month):
+def needs_update(value, current_month, mode):
     value = value.strip()
-    return not value or month_index(current_month) - month_index(value) >= 12
+    if mode == 'blank':
+        return not value
+    if not value:
+        return False
+    try:
+        last_month = month_index(value)
+    except ValueError:
+        return False
+    age = month_index(current_month) - last_month
+    if mode == 'stale':
+        return age > 12
+    if mode == 'recent':
+        return age <= 12
+    raise ValueError(f'Invalid mode: {mode!r}')
 
 
 def load_tsv():
@@ -91,11 +105,6 @@ def load_tsv():
             if not row[1].strip():
                 raise ValueError(f'{TSV_FILE.name}:{reader.line_num}: missing Channel')
             videos_url(row[2])
-            if row[3].strip():
-                try:
-                    month_index(row[3].strip())
-                except ValueError as exc:
-                    raise ValueError(f'{TSV_FILE.name}:{reader.line_num}: {exc}') from exc
             rows.append(row)
     return rows, encoding
 
@@ -166,6 +175,14 @@ def check_channel(label, url):
 
 
 def main():
+    parser = argparse.ArgumentParser(description='Check last upload months for VSPO clipper channels.')
+    parser.add_argument(
+        '--mode', required=True, choices=('blank', 'stale', 'recent'),
+        help='blank: empty Last update; stale: more than 12 months old; '
+             'recent: 12 months old or less (non-blank only). '
+             'Invalid Last update values are skipped in all modes.')
+    args = parser.parse_args()
+
     if not EXE.is_file():
         raise FileNotFoundError(f'Missing {EXE}')
     if DELAY < 0 or any(delay < 0 for delay in BOT_RETRY_DELAYS):
@@ -175,10 +192,11 @@ def main():
     save_tsv(rows, encoding)
     current_month = datetime.now().strftime('%Y%m')
     channels = [row for row in rows if any(row)]
-    pending = [row for row in channels if needs_update(row[3], current_month)]
+    pending = [row for row in channels if needs_update(row[3], current_month, args.mode)]
     skipped = len(channels) - len(pending)
     log(f'[INPUT] {len(channels)} channels | {TSV_FILE.name} | '
-        f'pending={len(pending)} / skipped={skipped} | current_month={current_month}')
+        f'mode={args.mode} | pending={len(pending)} / skipped={skipped} | '
+        f'current_month={current_month}')
     stats = dict(updated=0, unchanged=0, missing=0, errors=0)
     stopped = False
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
