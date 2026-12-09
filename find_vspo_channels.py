@@ -23,7 +23,7 @@ YTDLP_ARGS = [
     '--proxy', 'socks5://127.0.0.1:1080'
 ]
 
-DELAY = 1.5
+DELAY = 0
 BOT_RETRY_DELAYS = (9, 5)
 
 SEARCH_JOBS = [

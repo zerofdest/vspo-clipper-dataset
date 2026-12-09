@@ -36,7 +36,7 @@ MAX_WORKERS = 8
 BOT_RETRY_DELAYS = (9, 5)
 
 ROOT = Path(__file__).resolve().parent
-EXE = ROOT / Path(YTDLP_PATH).expanduser()
+EXE = Path(YTDLP_PATH)
 TSV_FILE = ROOT / 'vspo-clipper.tsv'
 HEADER = ['ぶいすぽっ！許諾番号', 'Channel', 'URL', 'Last update']
 CHANNEL_ID = re.compile(r'UC[A-Za-z0-9_-]{22}\Z')

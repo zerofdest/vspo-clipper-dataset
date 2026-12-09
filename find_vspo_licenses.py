@@ -36,8 +36,8 @@ INPUT_HEADER = [LICENSE_COLUMN, 'Channel', 'URL']
 LEGACY_HEADER = ['Channel', 'URL', '', LICENSE_COLUMN]
 LEGACY_THREE_HEADER = ['Channel', 'URL', LICENSE_COLUMN]
 LEGACY_TWO_HEADER = ['Channel', 'URL']
-HASHTAGS = ('#ぶいすぽ', '#vspo')
-OUTPUT_HEADER = INPUT_HEADER + ['last update']
+VSPO_KEYWORDS = ('ぶいすぽ', 'vspo')
+OUTPUT_HEADER = INPUT_HEADER + ['Last update']
 CHANNEL_ID = re.compile(r'UC[A-Za-z0-9_-]{22}\Z')
 LICENSE_PATTERN = re.compile(r'ぶいすぽっ[!！]\s*許諾番号\s*[:：]\s*([0-9]{6}[A-Za-z](?![A-Za-z0-9])|[0-9]{5}(?!\d))')
 FALLBACK_PATTERN = re.compile(r'(?<!\d)[0-9]{5}(?!\d)')
@@ -131,11 +131,10 @@ def save_input(header, rows):
             temp_path.unlink(missing_ok=True)
 
 
-def has_vspo_hashtag(description):
-    if not isinstance(description, str):
-        return False
-    text = description.casefold()
-    return any(tag in text for tag in HASHTAGS)
+def has_vspo_mention(title, description):
+    return any(keyword in text.casefold()
+               for text in (title, description) if isinstance(text, str)
+               for keyword in VSPO_KEYWORDS)
 
 def load_existing():
     # Use the renamed registry directly; do not recreate the old registry.
@@ -230,12 +229,12 @@ def main():
                 else:
                     video_url = f'https://www.youtube.com/watch?v={video["id"]}'
                     description = video.get('description')
-                    has_hashtag = has_vspo_hashtag(description)
+                    has_mention = has_vspo_mention(video.get('title'), description)
                     license_no, method, candidates = extract_license(description)
                     if license_no is None:
                         stats['missing'] += 1
                         log(f'[NOT FOUND] {label} | {video_url}')
-                    elif not has_hashtag:
+                    elif not has_mention:
                         # Keep the channel in the pending TSV; only update column 1.
                         updated = [[license_no] + row[1:] if id_from_url(row[2]) == cid
                                    else row for row in input_rows]
